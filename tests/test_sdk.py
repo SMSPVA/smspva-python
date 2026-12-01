@@ -75,8 +75,8 @@ class SyncTests(unittest.TestCase):
         asyncio.run(check_async())
         self.assertEqual(len(h.received), 6)
 
-    def test_all_61_methods_preserve_wire_contract_and_values(self):
-        self.assertEqual(len(CASES), 61)
+    def test_all_62_methods_preserve_wire_contract_and_values(self):
+        self.assertEqual(len(CASES), 62)
         h = Harness()
         with h.client() as client:
             for case in CASES:
@@ -208,7 +208,7 @@ class SyncTests(unittest.TestCase):
 
 
 class AsyncTests(unittest.IsolatedAsyncioTestCase):
-    async def test_all_61_methods_async(self):
+    async def test_all_62_methods_async(self):
         h = Harness()
         async with h.client(asynchronous=True) as client:
             for case in CASES:
