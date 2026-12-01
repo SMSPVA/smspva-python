@@ -10,7 +10,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - run: python -m pip install -e . build mypy
+      - run: python -m pip install build twine mypy
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: python -m pip install dist/*.whl
       - run: python -m unittest discover -s tests -v
       - run: python -m mypy
-      - run: python -m build

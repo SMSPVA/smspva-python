@@ -20,9 +20,9 @@ The first successful publication creates the PyPI project. Configuring a pending
 ## Release
 
 1. Update `project.version` in `pyproject.toml` and the changelog through a reviewed pull request. Run CI before merging.
-2. From `main`, manually run **Publish to PyPI**, entering the exact Python version, such as `0.1.0a1`.
+2. From `main`, manually run **Publish to PyPI**, entering the exact Python version, such as `0.1.0`.
 3. The workflow builds the wheel and source archive, checks their metadata, installs the wheel, and runs the tests and type checks.
 4. Review the run and approve deployment to `pypi`. The separate publishing job receives the OIDC permission and uploads the checked artifacts with attestations.
-5. Install the version from PyPI in a separate project and verify it before announcing the release. Alpha versions require an explicit version or `--pre`.
+5. Install the version from PyPI in a separate project and verify it before announcing the release. Version 0.1.0 does not require prerelease flags.
 
 Do not reuse an already published version or move an existing release tag. A failed upload may have published one of the files; inspect PyPI before deciding how to recover. Keep account credentials, recovery codes and real message data out of issues and workflow logs.
