@@ -231,25 +231,25 @@ class Rental:
         """Default services. GET /api/rent.php?method=get_default_services"""
         return cast(T.RentalGetDefaultServicesResponse, self._transport.request("rental.getDefaultServices", {}, timeout=timeout, use_api_key=use_api_key))
 
-    def get_countries_by_service(self, *, service: T.RentalGetCountriesByServiceServiceInput, dtype: T.RentalGetCountriesByServiceDtypeInput, dcount: T.RentalGetCountriesByServiceDcountInput | None = None, operator_prices: T.RentalGetCountriesByServiceOperator_pricesInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetCountriesByServiceResponse:
+    def get_countries_by_service(self, *, service: T.RentalGetCountriesByServiceServiceInput, dtype: T.RentalGetCountriesByServiceDtypeInput, dcount: T.RentalGetCountriesByServiceDcountInput | None = None, operator_prices: T.RentalGetCountriesByServiceOperator_pricesInput | None = None, voicecount: T.RentalGetCountriesByServiceVoicecountInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetCountriesByServiceResponse:
         """Countries by service. GET /api/rent.php?method=get_country_by_service"""
-        return cast(T.RentalGetCountriesByServiceResponse, self._transport.request("rental.getCountriesByService", {"service": service, "dtype": dtype, "dcount": dcount, "operator_prices": operator_prices}, timeout=timeout, use_api_key=use_api_key))
+        return cast(T.RentalGetCountriesByServiceResponse, self._transport.request("rental.getCountriesByService", {"service": service, "dtype": dtype, "dcount": dcount, "operator_prices": operator_prices, "voicecount": voicecount}, timeout=timeout, use_api_key=use_api_key))
 
     def get_data(self, *, country: T.RentalGetDataCountryInput, dtype: T.RentalGetDataDtypeInput | None = None, dcount: T.RentalGetDataDcountInput | None = None, extend: T.RentalGetDataExtendInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetDataResponse:
         """Rental data. GET /api/rent.php?method=getdata"""
         return cast(T.RentalGetDataResponse, self._transport.request("rental.getData", {"country": country, "dtype": dtype, "dcount": dcount, "extend": extend}, timeout=timeout, use_api_key=use_api_key))
 
-    def get_data_with_providers(self, *, country: T.RentalGetDataWithProvidersCountryInput, dtype: T.RentalGetDataWithProvidersDtypeInput | None = None, dcount: T.RentalGetDataWithProvidersDcountInput | None = None, extend: T.RentalGetDataWithProvidersExtendInput | None = None, operator_prices: T.RentalGetDataWithProvidersOperator_pricesInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetDataWithProvidersResponse:
+    def get_data_with_providers(self, *, country: T.RentalGetDataWithProvidersCountryInput, dtype: T.RentalGetDataWithProvidersDtypeInput | None = None, dcount: T.RentalGetDataWithProvidersDcountInput | None = None, extend: T.RentalGetDataWithProvidersExtendInput | None = None, operator_prices: T.RentalGetDataWithProvidersOperator_pricesInput | None = None, voicecount: T.RentalGetDataWithProvidersVoicecountInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetDataWithProvidersResponse:
         """Rental data by provider. GET /api/rent.php?method=getdataWithProviders"""
-        return cast(T.RentalGetDataWithProvidersResponse, self._transport.request("rental.getDataWithProviders", {"country": country, "dtype": dtype, "dcount": dcount, "extend": extend, "operator_prices": operator_prices}, timeout=timeout, use_api_key=use_api_key))
+        return cast(T.RentalGetDataWithProvidersResponse, self._transport.request("rental.getDataWithProviders", {"country": country, "dtype": dtype, "dcount": dcount, "extend": extend, "operator_prices": operator_prices, "voicecount": voicecount}, timeout=timeout, use_api_key=use_api_key))
 
     def get_count(self, *, country: T.RentalGetCountCountryInput, dtype: T.RentalGetCountDtypeInput | None = None, dcount: T.RentalGetCountDcountInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetCountResponse:
         """Available number counts. GET /api/rent.php?method=getcount"""
         return cast(T.RentalGetCountResponse, self._transport.request("rental.getCount", {"country": country, "dtype": dtype, "dcount": dcount}, timeout=timeout, use_api_key=use_api_key))
 
-    def get_count_with_providers(self, *, country: T.RentalGetCountWithProvidersCountryInput, dtype: T.RentalGetCountWithProvidersDtypeInput | None = None, dcount: T.RentalGetCountWithProvidersDcountInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetCountWithProvidersResponse:
+    def get_count_with_providers(self, *, country: T.RentalGetCountWithProvidersCountryInput, dtype: T.RentalGetCountWithProvidersDtypeInput | None = None, dcount: T.RentalGetCountWithProvidersDcountInput | None = None, voicecount: T.RentalGetCountWithProvidersVoicecountInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetCountWithProvidersResponse:
         """Counts by provider. GET /api/rent.php?method=getCountWithProviders"""
-        return cast(T.RentalGetCountWithProvidersResponse, self._transport.request("rental.getCountWithProviders", {"country": country, "dtype": dtype, "dcount": dcount}, timeout=timeout, use_api_key=use_api_key))
+        return cast(T.RentalGetCountWithProvidersResponse, self._transport.request("rental.getCountWithProviders", {"country": country, "dtype": dtype, "dcount": dcount, "voicecount": voicecount}, timeout=timeout, use_api_key=use_api_key))
 
     def get_multi_service_count(self, *, country: T.RentalGetMultiServiceCountCountryInput, services: T.RentalGetMultiServiceCountServicesInput, dtype: T.RentalGetMultiServiceCountDtypeInput, dcount: T.RentalGetMultiServiceCountDcountInput, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetMultiServiceCountResponse:
         """Multi-service count. GET /api/rent.php?method=get_count_multi"""
@@ -263,13 +263,13 @@ class Rental:
         """Minimum PayPal days. GET /api/rent.php?method=get_min_paypal_days"""
         return cast(T.RentalGetMinimumPaypalDaysResponse, self._transport.request("rental.getMinimumPaypalDays", {"country": country, "service": service}, timeout=timeout, use_api_key=use_api_key))
 
-    def create(self, *, dtype: T.RentalCreateDtypeInput, dcount: T.RentalCreateDcountInput, country: T.RentalCreateCountryInput, service: T.RentalCreateServiceInput, provider: T.RentalCreateProviderInput | None = None, partner_key: T.RentalCreatePartner_keyInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalCreateResponse:
+    def create(self, *, dtype: T.RentalCreateDtypeInput, dcount: T.RentalCreateDcountInput, country: T.RentalCreateCountryInput, service: T.RentalCreateServiceInput, provider: T.RentalCreateProviderInput | None = None, partner_key: T.RentalCreatePartner_keyInput | None = None, voice: T.RentalCreateVoiceInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalCreateResponse:
         """Create rental. GET /api/rent.php?method=create"""
-        return cast(T.RentalCreateResponse, self._transport.request("rental.create", {"dtype": dtype, "dcount": dcount, "country": country, "service": service, "provider": provider, "partner_key": partner_key}, timeout=timeout, use_api_key=use_api_key))
+        return cast(T.RentalCreateResponse, self._transport.request("rental.create", {"dtype": dtype, "dcount": dcount, "country": country, "service": service, "provider": provider, "partner_key": partner_key, "voice": voice}, timeout=timeout, use_api_key=use_api_key))
 
-    def create_multi(self, *, dtype: T.RentalCreateMultiDtypeInput, dcount: T.RentalCreateMultiDcountInput, country: T.RentalCreateMultiCountryInput, services: T.RentalCreateMultiServicesInput, provider: T.RentalCreateMultiProviderInput | None = None, partner_key: T.RentalCreateMultiPartner_keyInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalCreateMultiResponse:
+    def create_multi(self, *, dtype: T.RentalCreateMultiDtypeInput, dcount: T.RentalCreateMultiDcountInput, country: T.RentalCreateMultiCountryInput, services: T.RentalCreateMultiServicesInput, provider: T.RentalCreateMultiProviderInput | None = None, partner_key: T.RentalCreateMultiPartner_keyInput | None = None, voice: T.RentalCreateMultiVoiceInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalCreateMultiResponse:
         """Create multi-service rental. GET /api/rent.php?method=create_multi"""
-        return cast(T.RentalCreateMultiResponse, self._transport.request("rental.createMulti", {"dtype": dtype, "dcount": dcount, "country": country, "services": services, "provider": provider, "partner_key": partner_key}, timeout=timeout, use_api_key=use_api_key))
+        return cast(T.RentalCreateMultiResponse, self._transport.request("rental.createMulti", {"dtype": dtype, "dcount": dcount, "country": country, "services": services, "provider": provider, "partner_key": partner_key, "voice": voice}, timeout=timeout, use_api_key=use_api_key))
 
     def add_service_to_order(self, *, id: T.RentalAddServiceToOrderIdInput, service: T.RentalAddServiceToOrderServiceInput, pnumber: T.RentalAddServiceToOrderPnumberInput, rent_days: T.RentalAddServiceToOrderRent_daysInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalAddServiceToOrderResponse:
         """Add service to order. GET /api/rent.php?method=add_service_to_order"""
@@ -327,25 +327,25 @@ class AsyncRental:
         """Default services. GET /api/rent.php?method=get_default_services"""
         return cast(T.RentalGetDefaultServicesResponse, await self._transport.request("rental.getDefaultServices", {}, timeout=timeout, use_api_key=use_api_key))
 
-    async def get_countries_by_service(self, *, service: T.RentalGetCountriesByServiceServiceInput, dtype: T.RentalGetCountriesByServiceDtypeInput, dcount: T.RentalGetCountriesByServiceDcountInput | None = None, operator_prices: T.RentalGetCountriesByServiceOperator_pricesInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetCountriesByServiceResponse:
+    async def get_countries_by_service(self, *, service: T.RentalGetCountriesByServiceServiceInput, dtype: T.RentalGetCountriesByServiceDtypeInput, dcount: T.RentalGetCountriesByServiceDcountInput | None = None, operator_prices: T.RentalGetCountriesByServiceOperator_pricesInput | None = None, voicecount: T.RentalGetCountriesByServiceVoicecountInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetCountriesByServiceResponse:
         """Countries by service. GET /api/rent.php?method=get_country_by_service"""
-        return cast(T.RentalGetCountriesByServiceResponse, await self._transport.request("rental.getCountriesByService", {"service": service, "dtype": dtype, "dcount": dcount, "operator_prices": operator_prices}, timeout=timeout, use_api_key=use_api_key))
+        return cast(T.RentalGetCountriesByServiceResponse, await self._transport.request("rental.getCountriesByService", {"service": service, "dtype": dtype, "dcount": dcount, "operator_prices": operator_prices, "voicecount": voicecount}, timeout=timeout, use_api_key=use_api_key))
 
     async def get_data(self, *, country: T.RentalGetDataCountryInput, dtype: T.RentalGetDataDtypeInput | None = None, dcount: T.RentalGetDataDcountInput | None = None, extend: T.RentalGetDataExtendInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetDataResponse:
         """Rental data. GET /api/rent.php?method=getdata"""
         return cast(T.RentalGetDataResponse, await self._transport.request("rental.getData", {"country": country, "dtype": dtype, "dcount": dcount, "extend": extend}, timeout=timeout, use_api_key=use_api_key))
 
-    async def get_data_with_providers(self, *, country: T.RentalGetDataWithProvidersCountryInput, dtype: T.RentalGetDataWithProvidersDtypeInput | None = None, dcount: T.RentalGetDataWithProvidersDcountInput | None = None, extend: T.RentalGetDataWithProvidersExtendInput | None = None, operator_prices: T.RentalGetDataWithProvidersOperator_pricesInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetDataWithProvidersResponse:
+    async def get_data_with_providers(self, *, country: T.RentalGetDataWithProvidersCountryInput, dtype: T.RentalGetDataWithProvidersDtypeInput | None = None, dcount: T.RentalGetDataWithProvidersDcountInput | None = None, extend: T.RentalGetDataWithProvidersExtendInput | None = None, operator_prices: T.RentalGetDataWithProvidersOperator_pricesInput | None = None, voicecount: T.RentalGetDataWithProvidersVoicecountInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetDataWithProvidersResponse:
         """Rental data by provider. GET /api/rent.php?method=getdataWithProviders"""
-        return cast(T.RentalGetDataWithProvidersResponse, await self._transport.request("rental.getDataWithProviders", {"country": country, "dtype": dtype, "dcount": dcount, "extend": extend, "operator_prices": operator_prices}, timeout=timeout, use_api_key=use_api_key))
+        return cast(T.RentalGetDataWithProvidersResponse, await self._transport.request("rental.getDataWithProviders", {"country": country, "dtype": dtype, "dcount": dcount, "extend": extend, "operator_prices": operator_prices, "voicecount": voicecount}, timeout=timeout, use_api_key=use_api_key))
 
     async def get_count(self, *, country: T.RentalGetCountCountryInput, dtype: T.RentalGetCountDtypeInput | None = None, dcount: T.RentalGetCountDcountInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetCountResponse:
         """Available number counts. GET /api/rent.php?method=getcount"""
         return cast(T.RentalGetCountResponse, await self._transport.request("rental.getCount", {"country": country, "dtype": dtype, "dcount": dcount}, timeout=timeout, use_api_key=use_api_key))
 
-    async def get_count_with_providers(self, *, country: T.RentalGetCountWithProvidersCountryInput, dtype: T.RentalGetCountWithProvidersDtypeInput | None = None, dcount: T.RentalGetCountWithProvidersDcountInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetCountWithProvidersResponse:
+    async def get_count_with_providers(self, *, country: T.RentalGetCountWithProvidersCountryInput, dtype: T.RentalGetCountWithProvidersDtypeInput | None = None, dcount: T.RentalGetCountWithProvidersDcountInput | None = None, voicecount: T.RentalGetCountWithProvidersVoicecountInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetCountWithProvidersResponse:
         """Counts by provider. GET /api/rent.php?method=getCountWithProviders"""
-        return cast(T.RentalGetCountWithProvidersResponse, await self._transport.request("rental.getCountWithProviders", {"country": country, "dtype": dtype, "dcount": dcount}, timeout=timeout, use_api_key=use_api_key))
+        return cast(T.RentalGetCountWithProvidersResponse, await self._transport.request("rental.getCountWithProviders", {"country": country, "dtype": dtype, "dcount": dcount, "voicecount": voicecount}, timeout=timeout, use_api_key=use_api_key))
 
     async def get_multi_service_count(self, *, country: T.RentalGetMultiServiceCountCountryInput, services: T.RentalGetMultiServiceCountServicesInput, dtype: T.RentalGetMultiServiceCountDtypeInput, dcount: T.RentalGetMultiServiceCountDcountInput, timeout: float | None = None, use_api_key: bool = True) -> T.RentalGetMultiServiceCountResponse:
         """Multi-service count. GET /api/rent.php?method=get_count_multi"""
@@ -359,13 +359,13 @@ class AsyncRental:
         """Minimum PayPal days. GET /api/rent.php?method=get_min_paypal_days"""
         return cast(T.RentalGetMinimumPaypalDaysResponse, await self._transport.request("rental.getMinimumPaypalDays", {"country": country, "service": service}, timeout=timeout, use_api_key=use_api_key))
 
-    async def create(self, *, dtype: T.RentalCreateDtypeInput, dcount: T.RentalCreateDcountInput, country: T.RentalCreateCountryInput, service: T.RentalCreateServiceInput, provider: T.RentalCreateProviderInput | None = None, partner_key: T.RentalCreatePartner_keyInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalCreateResponse:
+    async def create(self, *, dtype: T.RentalCreateDtypeInput, dcount: T.RentalCreateDcountInput, country: T.RentalCreateCountryInput, service: T.RentalCreateServiceInput, provider: T.RentalCreateProviderInput | None = None, partner_key: T.RentalCreatePartner_keyInput | None = None, voice: T.RentalCreateVoiceInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalCreateResponse:
         """Create rental. GET /api/rent.php?method=create"""
-        return cast(T.RentalCreateResponse, await self._transport.request("rental.create", {"dtype": dtype, "dcount": dcount, "country": country, "service": service, "provider": provider, "partner_key": partner_key}, timeout=timeout, use_api_key=use_api_key))
+        return cast(T.RentalCreateResponse, await self._transport.request("rental.create", {"dtype": dtype, "dcount": dcount, "country": country, "service": service, "provider": provider, "partner_key": partner_key, "voice": voice}, timeout=timeout, use_api_key=use_api_key))
 
-    async def create_multi(self, *, dtype: T.RentalCreateMultiDtypeInput, dcount: T.RentalCreateMultiDcountInput, country: T.RentalCreateMultiCountryInput, services: T.RentalCreateMultiServicesInput, provider: T.RentalCreateMultiProviderInput | None = None, partner_key: T.RentalCreateMultiPartner_keyInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalCreateMultiResponse:
+    async def create_multi(self, *, dtype: T.RentalCreateMultiDtypeInput, dcount: T.RentalCreateMultiDcountInput, country: T.RentalCreateMultiCountryInput, services: T.RentalCreateMultiServicesInput, provider: T.RentalCreateMultiProviderInput | None = None, partner_key: T.RentalCreateMultiPartner_keyInput | None = None, voice: T.RentalCreateMultiVoiceInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalCreateMultiResponse:
         """Create multi-service rental. GET /api/rent.php?method=create_multi"""
-        return cast(T.RentalCreateMultiResponse, await self._transport.request("rental.createMulti", {"dtype": dtype, "dcount": dcount, "country": country, "services": services, "provider": provider, "partner_key": partner_key}, timeout=timeout, use_api_key=use_api_key))
+        return cast(T.RentalCreateMultiResponse, await self._transport.request("rental.createMulti", {"dtype": dtype, "dcount": dcount, "country": country, "services": services, "provider": provider, "partner_key": partner_key, "voice": voice}, timeout=timeout, use_api_key=use_api_key))
 
     async def add_service_to_order(self, *, id: T.RentalAddServiceToOrderIdInput, service: T.RentalAddServiceToOrderServiceInput, pnumber: T.RentalAddServiceToOrderPnumberInput, rent_days: T.RentalAddServiceToOrderRent_daysInput | None = None, timeout: float | None = None, use_api_key: bool = True) -> T.RentalAddServiceToOrderResponse:
         """Add service to order. GET /api/rent.php?method=add_service_to_order"""

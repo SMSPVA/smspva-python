@@ -56,6 +56,30 @@ def assert_wire(case, request):
             assert query.get(name) == [str(value)], (case["key"], name)
 
 
+class RentalVoiceTests(unittest.IsolatedAsyncioTestCase):
+    async def test_rental_voice_modes(self):
+        h = Harness()
+        params = dict(dtype="week", dcount=1, country="UK", service="opt20", provider="EE_UK")
+        with h.client() as client:
+            for voice in (None, -1, 0, 1):
+                client.rental.create(**params, voice=voice)
+                query = h.received[-1].url.params
+                self.assertEqual(query.get("voice"), None if voice is None else str(voice))
+                self.assertEqual(query["provider"], "EE_UK")
+            with self.assertRaises(ValidationError):
+                client.rental.create(**params, voice=2)
+        async with h.client(asynchronous=True) as client:
+            await client.rental.get_count_with_providers(country="UK")
+            self.assertNotIn("voicecount", h.received[-1].url.params)
+            await client.rental.get_count_with_providers(country="UK", voicecount=0)
+            self.assertEqual(h.received[-1].url.params["voicecount"], "0")
+            with self.assertRaises(ValidationError):
+                await client.rental.get_count_with_providers(country="UK", voicecount=-1)
+            h.body = {"status": 1, "data": [{"voice": v} for v in (None, False, True)]}
+            self.assertEqual(await client.rental.get_orders(), h.body)
+        self.assertEqual(len(h.received), 7)
+
+
 class SyncTests(unittest.TestCase):
     def test_compact_counts_sync_and_async_preserve_case_and_empty_results(self):
         h = Harness()

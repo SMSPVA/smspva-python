@@ -202,7 +202,7 @@ RentalGetCountriesByServiceResponseDataValueOperator_pricesValue = TypedDict("Re
 
 RentalGetCountriesByServiceResponseDataValueCatalogue_rate = TypedDict("RentalGetCountriesByServiceResponseDataValueCatalogue_rate", {"operator": NotRequired[str], "price_day": NotRequired[float], "day_step": NotRequired[float], "procent": NotRequired[float], "procent_days": NotRequired[int], "total_price": NotRequired[float]}, total=False)
 
-RentalGetCountriesByServiceResponseDataValue = TypedDict("RentalGetCountriesByServiceResponseDataValue", {"service_name": NotRequired[str], "price": NotRequired[str], "procent_days": NotRequired[str], "procent": NotRequired[str], "day_step": NotRequired[str], "country": NotRequired[str], "phoneAmount": NotRequired[int], "service": NotRequired[str], "totalCount": NotRequired[int], "count": NotRequired[dict[str, int]], "operator_prices": NotRequired[dict[str, RentalGetCountriesByServiceResponseDataValueOperator_pricesValue]], "catalogue_rate": NotRequired[RentalGetCountriesByServiceResponseDataValueCatalogue_rate]}, total=False)
+RentalGetCountriesByServiceResponseDataValue = TypedDict("RentalGetCountriesByServiceResponseDataValue", {"service_name": NotRequired[str], "price": NotRequired[str], "procent_days": NotRequired[str], "procent": NotRequired[str], "day_step": NotRequired[str], "country": NotRequired[str], "phoneAmount": NotRequired[int], "service": NotRequired[str], "totalCount": NotRequired[int], "count": NotRequired[dict[str, int]], "operator_prices": NotRequired[dict[str, RentalGetCountriesByServiceResponseDataValueOperator_pricesValue]], "catalogue_rate": NotRequired[RentalGetCountriesByServiceResponseDataValueCatalogue_rate], "voiceCount": NotRequired[int | dict[str, int]]}, total=False)
 
 RentalGetCountriesByServiceResponse = TypedDict("RentalGetCountriesByServiceResponse", {"status": NotRequired[int], "data": NotRequired[dict[str, RentalGetCountriesByServiceResponseDataValue]], "msg": NotRequired[str]}, total=False)
 
@@ -210,6 +210,7 @@ RentalGetCountriesByServiceServiceInput: TypeAlias = str
 RentalGetCountriesByServiceDtypeInput: TypeAlias = str
 RentalGetCountriesByServiceDcountInput: TypeAlias = int
 RentalGetCountriesByServiceOperator_pricesInput: TypeAlias = int
+RentalGetCountriesByServiceVoicecountInput: TypeAlias = Literal[0, 1]
 
 RentalGetDataResponseDataServicesItem = TypedDict("RentalGetDataResponseDataServicesItem", {"name": NotRequired[str], "service": NotRequired[str], "price_day": NotRequired[float], "count": NotRequired[int], "img": NotRequired[str], "procent_days": NotRequired[int], "procent": NotRequired[int], "day_step": NotRequired[float]}, total=False)
 
@@ -224,7 +225,7 @@ RentalGetDataExtendInput: TypeAlias = str
 
 RentalGetDataWithProvidersResponseDataServicesItemOperator_pricesValue = TypedDict("RentalGetDataWithProvidersResponseDataServicesItemOperator_pricesValue", {"price_day": NotRequired[float], "day_step": NotRequired[float], "procent": NotRequired[float], "procent_days": NotRequired[int], "total_price": NotRequired[float]}, total=False)
 
-RentalGetDataWithProvidersResponseDataServicesItem = TypedDict("RentalGetDataWithProvidersResponseDataServicesItem", {"name": NotRequired[str], "service": NotRequired[str], "price_day": NotRequired[float], "img": NotRequired[str], "procent_days": NotRequired[int], "procent": NotRequired[int], "day_step": NotRequired[float], "count": NotRequired[dict[str, int]], "totalCount": NotRequired[int], "operator_prices": NotRequired[dict[str, RentalGetDataWithProvidersResponseDataServicesItemOperator_pricesValue]]}, total=False)
+RentalGetDataWithProvidersResponseDataServicesItem = TypedDict("RentalGetDataWithProvidersResponseDataServicesItem", {"name": NotRequired[str], "service": NotRequired[str], "price_day": NotRequired[float], "img": NotRequired[str], "procent_days": NotRequired[int], "procent": NotRequired[int], "day_step": NotRequired[float], "count": NotRequired[dict[str, int]], "totalCount": NotRequired[int], "operator_prices": NotRequired[dict[str, RentalGetDataWithProvidersResponseDataServicesItemOperator_pricesValue]], "voiceCount": NotRequired[dict[str, int]]}, total=False)
 
 RentalGetDataWithProvidersResponseData = TypedDict("RentalGetDataWithProvidersResponseData", {"services": NotRequired[list[RentalGetDataWithProvidersResponseDataServicesItem]], "totalAmount": NotRequired[int], "allOperators": NotRequired[list[str]]}, total=False)
 
@@ -235,6 +236,7 @@ RentalGetDataWithProvidersDtypeInput: TypeAlias = str
 RentalGetDataWithProvidersDcountInput: TypeAlias = int
 RentalGetDataWithProvidersExtendInput: TypeAlias = str
 RentalGetDataWithProvidersOperator_pricesInput: TypeAlias = int
+RentalGetDataWithProvidersVoicecountInput: TypeAlias = Literal[0, 1]
 
 RentalGetCountResponse = TypedDict("RentalGetCountResponse", {"status": NotRequired[int], "data": NotRequired[dict[str, int] | int], "msg": NotRequired[str]}, total=False)
 
@@ -242,13 +244,14 @@ RentalGetCountCountryInput: TypeAlias = str
 RentalGetCountDtypeInput: TypeAlias = str
 RentalGetCountDcountInput: TypeAlias = int
 
-RentalGetCountWithProvidersResponseDataValue = TypedDict("RentalGetCountWithProvidersResponseDataValue", {"Amount": NotRequired[dict[str, int]], "Total": NotRequired[int]}, total=False)
+RentalGetCountWithProvidersResponseDataValue = TypedDict("RentalGetCountWithProvidersResponseDataValue", {"Amount": NotRequired[dict[str, int]], "Total": NotRequired[int], "AmountVoice": NotRequired[dict[str, int]]}, total=False)
 
 RentalGetCountWithProvidersResponse = TypedDict("RentalGetCountWithProvidersResponse", {"status": NotRequired[int], "data": NotRequired[dict[str, RentalGetCountWithProvidersResponseDataValue]], "msg": NotRequired[str]}, total=False)
 
 RentalGetCountWithProvidersCountryInput: TypeAlias = str
 RentalGetCountWithProvidersDtypeInput: TypeAlias = str
 RentalGetCountWithProvidersDcountInput: TypeAlias = int
+RentalGetCountWithProvidersVoicecountInput: TypeAlias = Literal[0, 1]
 
 RentalGetMultiServiceCountResponseData = TypedDict("RentalGetMultiServiceCountResponseData", {"count": NotRequired[int]}, total=False)
 
@@ -281,6 +284,7 @@ RentalCreateCountryInput: TypeAlias = str
 RentalCreateServiceInput: TypeAlias = str
 RentalCreateProviderInput: TypeAlias = str
 RentalCreatePartner_keyInput: TypeAlias = str
+RentalCreateVoiceInput: TypeAlias = Literal[-1, 0, 1]
 
 RentalCreateMultiResponseDataItemVariant0 = TypedDict("RentalCreateMultiResponseDataItemVariant0", {"id": NotRequired[int], "pnumber": NotRequired[str], "ccode": NotRequired[str], "service": NotRequired[str], "until": NotRequired[int | str]}, total=False)
 
@@ -292,6 +296,7 @@ RentalCreateMultiCountryInput: TypeAlias = str
 RentalCreateMultiServicesInput: TypeAlias = str
 RentalCreateMultiProviderInput: TypeAlias = str
 RentalCreateMultiPartner_keyInput: TypeAlias = str
+RentalCreateMultiVoiceInput: TypeAlias = Literal[-1, 0, 1]
 
 RentalAddServiceToOrderResponseData = TypedDict("RentalAddServiceToOrderResponseData", {"id": NotRequired[int], "pnumber": NotRequired[str], "service": NotRequired[str], "until": NotRequired[int]}, total=False)
 
@@ -302,7 +307,7 @@ RentalAddServiceToOrderServiceInput: TypeAlias = str
 RentalAddServiceToOrderPnumberInput: TypeAlias = str
 RentalAddServiceToOrderRent_daysInput: TypeAlias = int
 
-RentalGetOrdersResponseDataItem = TypedDict("RentalGetOrdersResponseDataItem", {"id": NotRequired[int], "scode": NotRequired[str], "sname": NotRequired[str], "state": NotRequired[int], "pnumber": NotRequired[str], "ccode": NotRequired[str], "cname": NotRequired[str], "hasnewsms": NotRequired[bool], "until": NotRequired[int], "canprolong": NotRequired[bool], "canprolongmax": NotRequired[int], "canprolonguntil": NotRequired[int], "lastonline": NotRequired[int], "provider": NotRequired[str]}, total=False)
+RentalGetOrdersResponseDataItem = TypedDict("RentalGetOrdersResponseDataItem", {"id": NotRequired[int], "scode": NotRequired[str], "sname": NotRequired[str], "state": NotRequired[int], "pnumber": NotRequired[str], "ccode": NotRequired[str], "cname": NotRequired[str], "hasnewsms": NotRequired[bool], "until": NotRequired[int], "canprolong": NotRequired[bool], "canprolongmax": NotRequired[int], "canprolonguntil": NotRequired[int], "lastonline": NotRequired[int], "provider": NotRequired[str], "voice": NotRequired[bool | None]}, total=False)
 
 RentalGetOrdersResponse = TypedDict("RentalGetOrdersResponse", {"status": NotRequired[int], "data": NotRequired[list[RentalGetOrdersResponseDataItem]]}, total=False)
 
