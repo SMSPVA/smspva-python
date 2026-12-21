@@ -11,6 +11,10 @@ from smspva.types import (
 
 
 def consume_sync(client: SMSPVA) -> None:
+    country_stock = client.rental.get_countries_by_service(service="opt20", dtype="week", voicecount=1)
+    assert_type(country_stock["data"]["UK"]["voiceCount"], int | dict[str, int])
+    assert_type(client.rental.get_orders()["data"][0]["voice"], bool | None)
+    client.rental.create(country="UK", dtype="week", dcount=1, service="opt20", voice=-1)
     compact = client.activation.get_all_number_counts_compact()
     assert_type(compact["data"][0]["Services"]["opt20"], int)
     country = client.activation.get_country_number_counts_compact(country="ua")
