@@ -56,6 +56,22 @@ def assert_wire(case, request):
             assert query.get(name) == [str(value)], (case["key"], name)
 
 
+class RentalExclusiveTests(unittest.IsolatedAsyncioTestCase):
+    async def test_exclusive_is_opt_in(self):
+        h = Harness()
+        with h.client() as client:
+            client.rental.get_default_services()
+            self.assertNotIn("exclusive", h.received[-1].url.params)
+            client.rental.get_default_services(exclusive=0)
+            self.assertEqual(h.received[-1].url.params["exclusive"], "0")
+        async with h.client(asynchronous=True) as client:
+            await client.rental.get_data_with_providers(country="UK", dtype="week", dcount=2, operator_prices=1, exclusive=1)
+            self.assertEqual(h.received[-1].url.params["exclusive"], "1")
+            with self.assertRaises(ValidationError):
+                await client.rental.get_default_services(exclusive=2)
+        self.assertEqual(len(h.received), 3)
+
+
 class RentalVoiceTests(unittest.IsolatedAsyncioTestCase):
     async def test_rental_voice_modes(self):
         h = Harness()
